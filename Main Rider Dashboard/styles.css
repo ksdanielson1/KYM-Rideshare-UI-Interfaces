@@ -1,0 +1,227 @@
+:root {
+    --bgCream: #F7EFE3;
+    --navy: #0B2A52;
+    --navy-80: #183B6B;
+    --ink: #0B2A52;
+    --white: #FFFFFF;
+}
+
+body {
+    font-family: 'Inter', 'SF Pro', Arial, sans-serif;
+    background-color: var(--bgCream);
+    margin: 0;
+    padding: 0;
+    color: var(--ink);
+}
+
+.page-wrap {
+    padding: 24px;
+    max-width: 390px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    align-items: center;
+    min-height: 100vh;
+}
+
+.brand-row {
+    height: 56px;
+    display: flex;
+    gap: 12px;
+    align-items: center;
+}
+
+.logo-circle {
+    width: 40px;
+    height: 40px;
+    border: 3px solid var(--navy);
+    border-radius: 50%;
+    background: var(--bgCream);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--navy);
+    font-size: 24px;
+    font-weight: bold;
+}
+
+.brand-title {
+    font-size: 28px;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 2%;
+    color: var(--navy);
+    margin: 0;
+}
+
+.pill-rows {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.pill-row {
+    width: 100%;
+    height: 76px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 16px;
+    gap: 12px;
+    background: var(--bgCream);
+    border: 3px solid var(--navy);
+    border-radius: 22px;
+    box-shadow: 0 2px 0 0 rgba(11, 42, 82, 0.15);
+    cursor: pointer;
+    transition: transform 0.1s, border-color 0.1s;
+}
+
+.pill-row:active {
+    border-color: var(--navy-80);
+    transform: scale(0.98);
+}
+
+.left-chunk {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.icon-badge {
+    width: 44px;
+    height: 44px;
+    border: 3px solid var(--navy);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+}
+
+.title {
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--navy);
+}
+
+.right-chunk {
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--navy);
+}
+
+.spacer {
+    flex-grow: 1;
+}
+
+.bottom-pill-nav {
+    width: 100%;
+    height: 76px;
+    background: var(--bgCream);
+    border: 3px solid var(--navy);
+    border-radius: 22px;
+    padding: 8px;
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.nav-item {
+    flex: 1;
+    height: 60px;
+    border-radius: 16px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    cursor: pointer;
+    transition: background-color 0.1s;
+}
+
+.nav-item.active {
+    background: var(--navy);
+    color: var(--white);
+}
+
+.nav-item .nav-icon,
+.nav-item .nav-label {
+    color: inherit;
+}
+
+.nav-item:not(.active) .nav-icon,
+.nav-item:not(.active) .nav-label {
+    color: var(--navy);
+}
+
+.nav-label {
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    display: none;
+}
+
+.modal.show {
+    display: flex;
+}
+
+.modal-content {
+    background: var(--white);
+    padding: 20px;
+    border-radius: 12px;
+    max-width: 350px;
+    text-align: center;
+}
+
+.modal-content p {
+    margin: 10px 0;
+    font-size: 16px;
+}
+
+.modal-choice {
+    display: block;
+    width: 100%;
+    height: 48px;
+    margin: 8px 0;
+    border: 2px solid var(--navy);
+    border-radius: 14px;
+    background: transparent;
+    color: var(--navy);
+    font-size: 16px;
+    cursor: pointer;
+    transition: background-color 0.1s, color 0.1s;
+}
+
+.modal-choice.selected {
+    background: var(--navy);
+    color: var(--white);
+}
+
+button {
+    background: var(--navy);
+    color: var(--white);
+    border: none;
+    padding: 12px 20px;
+    border-radius: 12px;
+    cursor: pointer;
+    margin-top: 10px;
+    font-size: 16px;
+}
+
+button:hover {
+    background: var(--navy-80);
+}

@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daily Affirmations</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-image: url('affirmation.jpg');
+            background-size: contain;
+            background-position: center;
+            background-repeat: no-repeat;
+            color: #1D2A49; /* Main dark blue */
+            text-align: center;
+            padding: 20px;
+            height: 100vh;
+            width: 100vw;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .container {
+            max-width: 360px;
+            width: 100%;
+            background-color: rgba(233, 240, 255, 0.8); /* Soft circle with transparency */
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        .affirmation {
+            font-size: 24px;
+            margin: 20px 0;
+        }
+        .icon {
+            width: 100px;
+            height: 100px;
+            margin: 20px 0;
+        }
+        button {
+            background-color: #FFD34E; /* Yellow star */
+            color: #000000; /* Black */
+            border: none;
+            padding: 10px 20px;
+            margin: 10px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #4A5A77; /* Blue accent */
+        }
+        #past-affirmations {
+            display: none;
+            margin-top: 20px;
+        }
+        #past-list {
+            text-align: left;
+            background-color: #F2F2F2; /* Light gray */
+            padding: 10px;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Daily Affirmation</h1>
+        <div class="affirmation" id="affirmation-text"></div>
+        <button id="save-btn">Save to Favorites</button>
+        <button id="share-btn">Share</button>
+        <button id="view-past-btn">View Past Affirmations</button>
+        <div id="past-affirmations">
+            <h2>Past Affirmations</h2>
+            <div id="past-list"></div>
+        </div>
+    </div>
+
+    <script>
+        const affirmations = [
+            "I am worthy of love and respect.",
+            "I choose to be kind to myself today.",
+            "I am capable of achieving my goals.",
+            "I embrace positivity in every moment.",
+            "I am grateful for the blessings in my life.",
+            "I trust in my ability to overcome challenges.",
+            "I radiate confidence and joy.",
+            "I am surrounded by love and support."
+        ];
+
+        const today = new Date().toDateString();
+        const todayIndex = new Date().getDate() % affirmations.length;
+        const todayAffirmation = affirmations[todayIndex];
+
+        document.getElementById('affirmation-text').textContent = todayAffirmation;
+
+        // Load past affirmations from localStorage
+        let pastAffirmations = JSON.parse(localStorage.getItem('pastAffirmations')) || [];
+        if (!pastAffirmations.includes(todayAffirmation)) {
+            pastAffirmations.push(todayAffirmation);
+            localStorage.setItem('pastAffirmations', JSON.stringify(pastAffirmations));
+        }
+
+        document.getElementById('save-btn').addEventListener('click', () => {
+            let favorites = JSON.parse(localStorage.getItem('favorites')) || [];
+            if (!favorites.includes(todayAffirmation)) {
+                favorites.push(todayAffirmation);
+                localStorage.setItem('favorites', JSON.stringify(favorites));
+                alert('Saved to favorites!');
+            } else {
+                alert('Already in favorites!');
+            }
+        });
+
+        document.getElementById('share-btn').addEventListener('click', () => {
+            if (navigator.share) {
+                navigator.share({
+                    title: 'Daily Affirmation',
+                    text: todayAffirmation,
+                    url: window.location.href
+                });
+            } else {
+                navigator.clipboard.writeText(todayAffirmation).then(() => {
+                    alert('Affirmation copied to clipboard!');
+                });
+            }
+        });
+
+        document.getElementById('view-past-btn').addEventListener('click', () => {
+            const pastDiv = document.getElementById('past-affirmations');
+            const pastList = document.getElementById('past-list');
+            pastList.innerHTML = pastAffirmations.map(aff => `<p>${aff}</p>`).join('');
+            pastDiv.style.display = pastDiv.style.display === 'none' ? 'block' : 'none';
+        });
+    </script>
+</body>
+</html>

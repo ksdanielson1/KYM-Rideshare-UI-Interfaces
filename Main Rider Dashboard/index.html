@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MainRiderDashboard</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="page-wrap">
+        <div class="brand-row">
+            <div class="logo-circle">▲</div>
+            <h1 class="brand-title">STRAIGHT-WAY</h1>
+        </div>
+        <div class="pill-rows">
+            <div class="pill-row" id="next-ride" onclick="handleNextRide()">
+                <div class="left-chunk">
+                    <div class="icon-badge">🚗</div>
+                    <span class="title">Next Ride</span>
+                </div>
+                <span class="right-chunk" id="next-ride-value">—</span>
+            </div>
+            <div class="pill-row" id="waypoints" onclick="handleWayPoints()">
+                <div class="left-chunk">
+                    <div class="icon-badge">🎁</div>
+                    <span class="title">WayPoints</span>
+                </div>
+                <span class="right-chunk" id="waypoints-value">0 pts</span>
+            </div>
+            <div class="pill-row" id="blessing" onclick="showBlessingSheet()">
+                <div class="left-chunk">
+                    <div class="icon-badge">🕊️</div>
+                    <span class="title">Blessing of the Day</span>
+                </div>
+            </div>
+            <div class="pill-row" id="drop" onclick="showDropSheet()">
+                <div class="left-chunk">
+                    <div class="icon-badge">🧠</div>
+                    <span class="title">The Drop</span>
+                </div>
+            </div>
+            <div class="pill-row" id="referral" onclick="handleReferral()">
+                <div class="left-chunk">
+                    <div class="icon-badge">👥</div>
+                    <span class="title">Refer a Friend</span>
+                </div>
+            </div>
+        </div>
+        <div class="spacer"></div>
+        <div class="bottom-pill-nav">
+            <div class="nav-item" onclick="navigate('book')">
+                <div class="nav-icon">📅</div>
+                <span class="nav-label">Book</span>
+            </div>
+            <div class="nav-item active" onclick="navigate('home')">
+                <div class="nav-icon">🏠</div>
+                <span class="nav-label">Home</span>
+            </div>
+            <div class="nav-item" onclick="navigate('rewards')">
+                <div class="nav-icon">🏆</div>
+                <span class="nav-label">Rewards</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Blessing Sheet Modal -->
+    <div id="blessing-modal" class="modal">
+        <div class="modal-content">
+            <p id="modal-blessing-text"></p>
+            <button id="modal-share-blessing">Share</button>
+            <button onclick="closeModal()">Close</button>
+        </div>
+    </div>
+
+    <!-- Drop Sheet Modal -->
+    <div id="drop-modal" class="modal">
+        <div class="modal-content">
+            <p id="modal-question"></p>
+            <div id="modal-choices"></div>
+            <button id="modal-answer-btn" style="display:none;">Answer</button>
+            <p id="modal-result"></p>
+            <button onclick="closeModal()">Close</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
