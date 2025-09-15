@@ -1,0 +1,278 @@
+/* Global Theme Variables */
+:root {
+  --cream: #FFF6EA;
+  --navy: #0B2242;
+  --gold: #F2B705;
+  --ink: #1B1B1B;
+}
+
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background-color: var(--cream);
+  color: var(--ink);
+}
+
+code {
+  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
+    monospace;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+.app {
+  min-height: 100vh;
+  min-height: 100dvh; /* Dynamic viewport height for mobile */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 16px;
+  background-color: var(--cream);
+}
+
+.screen {
+  max-width: 360px;
+  width: 100%;
+  max-width: min(360px, 90vw); /* Responsive to viewport */
+  background: white;
+  border: 3px solid var(--navy);
+  border-radius: 20px;
+  padding: 20px;
+  box-shadow: 0 4px 20px rgba(11, 34, 66, 0.1);
+  margin: 0 auto;
+  box-sizing: border-box;
+}
+
+/* Mobile-specific adjustments */
+@media (max-width: 480px) {
+  .app {
+    padding: 12px;
+  }
+
+  .screen {
+    max-width: 340px;
+    padding: 16px;
+    border-radius: 16px;
+  }
+}
+
+/* Ensure content fits mobile heights */
+@media (max-height: 667px) {
+  .screen {
+    padding: 16px;
+    max-height: calc(100vh - 24px);
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  h1, h2, h3 {
+    margin-bottom: 16px;
+    font-size: 1.5rem;
+  }
+
+  .card {
+    padding: 16px;
+    margin: 8px 0;
+  }
+
+  .button {
+    padding: 12px 16px;
+    margin: 8px 0;
+    min-height: 44px;
+  }
+
+  .input {
+    padding: 12px 16px;
+    margin: 8px 0;
+    min-height: 44px;
+  }
+}
+
+/* iOS specific fixes */
+@supports (-webkit-touch-callout: none) {
+  .screen {
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .button {
+    -webkit-user-select: none;
+    -webkit-touch-callout: none;
+  }
+
+  .card {
+    -webkit-user-select: none;
+    -webkit-touch-callout: none;
+  }
+}
+
+/* Prevent zoom on input focus on iOS */
+@media screen and (max-width: 767px) {
+  .input, .button {
+    font-size: 16px !important;
+  }
+}
+
+/* Safe area for devices with notches */
+@supports (padding: max(0px)) {
+  .app {
+    padding-left: max(12px, env(safe-area-inset-left));
+    padding-right: max(12px, env(safe-area-inset-right));
+    padding-top: max(12px, env(safe-area-inset-top));
+    padding-bottom: max(12px, env(safe-area-inset-bottom));
+  }
+}
+
+h1, h2, h3 {
+  color: var(--navy);
+  margin-bottom: 20px;
+}
+
+.button {
+  display: block;
+  width: 100%;
+  padding: 14px 20px;
+  margin: 10px 0;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  min-height: 48px; /* Large touch targets for mobile */
+  -webkit-tap-highlight-color: transparent; /* Remove tap highlight on iOS */
+  -webkit-appearance: none; /* Remove default button styling */
+  border: none;
+  outline: none;
+}
+
+.button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.button-primary {
+  background-color: var(--navy);
+  color: white;
+  border: 2px solid var(--navy);
+}
+
+.button-primary:hover:not(:disabled) {
+  background-color: #0a1e38;
+  transform: translateY(-1px);
+}
+
+.button-primary:active:not(:disabled) {
+  transform: translateY(0);
+  background-color: #091b32;
+}
+
+.button-secondary {
+  background-color: white;
+  color: var(--navy);
+  border: 2px solid var(--navy);
+}
+
+.button-secondary:hover:not(:disabled) {
+  background-color: var(--cream);
+  transform: translateY(-1px);
+}
+
+.button-secondary:active:not(:disabled) {
+  transform: translateY(0);
+  background-color: #f0ede8;
+}
+
+.input {
+  width: 100%;
+  padding: 14px 16px;
+  margin: 10px 0;
+  border: 2px solid #e1e5e9;
+  border-radius: 8px;
+  font-size: 16px;
+  transition: border-color 0.2s ease;
+  min-height: 48px;
+  -webkit-appearance: none; /* Remove iOS default styling */
+  background: white;
+}
+
+.input:focus {
+  outline: none;
+  border-color: var(--navy);
+  box-shadow: 0 0 0 3px rgba(11, 34, 66, 0.1);
+}
+
+.input:disabled {
+  background-color: #f8f9fa;
+  color: #6c757d;
+}
+
+.card {
+  border: 3px solid var(--navy);
+  padding: 18px;
+  margin: 12px 0;
+  border-radius: 20px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-shadow: 0 2px 10px rgba(11, 34, 66, 0.08);
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+}
+
+.card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 20px rgba(11, 34, 66, 0.15);
+}
+
+.card:active {
+  transform: translateY(0);
+  box-shadow: 0 2px 10px rgba(11, 34, 66, 0.08);
+}
+
+.card.selected {
+  border-color: var(--gold);
+  background-color: rgba(242, 183, 5, 0.05);
+  box-shadow: 0 4px 20px rgba(242, 183, 5, 0.2);
+}
+
+.error-message {
+  color: #dc3545;
+  font-size: 14px;
+  margin: 8px 0;
+  padding: 8px 12px;
+  background-color: #f8d7da;
+  border: 1px solid #f5c6cb;
+  border-radius: 4px;
+}
+
+.tooltip {
+  position: relative;
+  display: inline-block;
+}
+
+.tooltip .tooltip-text {
+  visibility: hidden;
+  width: 120px;
+  background-color: var(--ink);
+  color: white;
+  text-align: center;
+  border-radius: 4px;
+  padding: 5px;
+  position: absolute;
+  z-index: 1;
+  bottom: 125%;
+  left: 50%;
+  margin-left: -60px;
+  opacity: 0;
+  transition: opacity 0.3s;
+  font-size: 12px;
+}
+
+.tooltip:hover .tooltip-text {
+  visibility: visible;
+  opacity: 1;
+}
